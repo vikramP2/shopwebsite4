@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Shopping Website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .page { display: none; }
+    .active { display: block; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <!-- Navbar -->
+  <nav class="bg-white shadow p-4 flex justify-between">
+    <div class="text-xl font-bold">ShopSite</div>
+    <div class="flex gap-4">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('shop')">Shop</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="home" class="page active p-6">
+    <h1 class="text-3xl font-bold mb-3">Welcome to Our Shopping Site</h1>
+    <p class="text-gray-600">Browse items, learn about us, and contact us.</p>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="about" class="page p-6">
+    <h1 class="text-2xl font-bold mb-3">About Us</h1>
+    <p class="text-gray-700">We provide quality products at the best price.</p>
+  </section>
+
+  <!-- SHOP PAGE -->
+  <section id="shop" class="page p-6">
+    <h1 class="text-2xl font-bold mb-4">Shop Items</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div class="bg-white p-4 rounded shadow">
+        <h2 class="font-bold">T‑Shirt</h2>
+        <p>₹499</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h2 class="font-bold">Shoes</h2>
+        <p>₹1299</p>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h2 class="font-bold">Backpack</h2>
+        <p>₹899</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section id="contact" class="page p-6">
+    <h1 class="text-2xl font-bold mb-4">Contact Us</h1>
+    <form onsubmit="submitContact(event)" class="bg-white p-4 rounded shadow max-w-md">
+      <label class="block mb-2">Name</label>
+      <input required class="border p-2 w-full mb-4" />
+
+      <label class="block mb-2">Message</label>
+      <textarea required class="border p-2 w-full mb-4"></textarea>
+
+      <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- THANK YOU PAGE -->
+  <section id="thankyou" class="page p-6">
+    <h1 class="text-3xl font-bold mb-3 text-green-600">Thank You!</h1>
+    <p>Your message has been received.</p>
+    <button onclick="showPage('home')" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded">Go Home</button>
+  </section>
+
+<script>
+// Show pages
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Contact form redirect
+function submitContact(e) {
+  e.preventDefault();
+  showPage('thankyou');
+}
+</script>
+</body>
+</html>
